@@ -1,0 +1,334 @@
+{
+ "title": "Publish a Skill to Snowflake",
+ "eyebrow": "Data platform how-to",
+ "subtitle": "How a skill goes from a file in git to a user's CoCo session. The Finance skill is the worked example.",
+ "scope": "Example: finance \u00b7 checked 2026-12-02",
+ "sections": [
+  {
+   "type": "quote",
+   "id": "where",
+   "nav": "Where skills live",
+   "eyebrow": "Where skills live",
+   "heading": "Governed skills go in <code>dpe-cortex-skills</code>",
+   "text": "Skills are not supported in dbt yet. Semantic views and agents ship from the dbt repo; skills ship from the skills repo.",
+   "quote": "Currently skills are not supported in dbt (though I have a spike on that). For now the dpe cortex skills repo is your best bet for making a skill generally available in cortex.",
+   "by": "David Steinke, data platform, 2026-12-02",
+   "link": "https://sonos.slack.com/archives/C08RKPU98DS/p1796232271603699?thread_ts=1796081305.228079&cid=C08RKPU98DS",
+   "link_label": "Slack reply",
+   "tiles": [
+    {
+     "pill": "dbt repo",
+     "pill_class": "info",
+     "title": "Semantic views and agents",
+     "text": "Built by dbt from <code>dbt-snowflake-objects</code>. No skill support yet."
+    },
+    {
+     "pill": "dpe-cortex-skills",
+     "pill_class": "good",
+     "title": "Skills",
+     "text": "Published to <code>OPS.GOVERNED_SKILLS</code> by the data platform team's workflow."
+    }
+   ]
+  },
+  {
+   "type": "path",
+   "id": "path",
+   "heading": "Six steps from a file to a user",
+   "text": "Each step shows how many of its statements are verified, assumed or unknown."
+  },
+  {
+   "type": "steps"
+  },
+  {
+   "type": "open"
+  },
+  {
+   "type": "links",
+   "id": "links",
+   "heading": "The repos behind this guide",
+   "text": "All three are private. If a link shows a 404, ask in <code>#help-data-platforms</code> for access.",
+   "items": [
+    {
+     "pill": "Skills go here",
+     "pill_class": "good",
+     "name": "Sonos-Inc/dpe-cortex-skills",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "text": "Governed skills and plugins, published to the Snowflake Cortex Skill Catalog."
+    },
+    {
+     "pill": "Access grants",
+     "pill_class": "info",
+     "name": "Sonos-Inc/dpe-snowflake-admin",
+     "url": "https://github.com/Sonos-Inc/dpe-snowflake-admin",
+     "text": "Where roles and grants are managed."
+    },
+    {
+     "pill": "No skill support yet",
+     "pill_class": "warn",
+     "name": "Sonos-Inc/dbt-snowflake-objects",
+     "url": "https://github.com/Sonos-Inc/dbt-snowflake-objects",
+     "text": "The dbt package for semantic views and agents."
+    }
+   ]
+  },
+  {
+   "type": "next",
+   "id": "checklist",
+   "numbered": true,
+   "title": "Checklist for your next skill",
+   "items": [
+    "Pick a kebab-case name. The Snowflake name is the same in capitals with underscores.",
+    "Create <code>skills/&lt;name&gt;/</code> with <code>SKILL.md</code>, <code>publish.yml</code> and <code>references/</code>.",
+    "Try it in CoCo from the local folder.",
+    "Run the local checks from the README.",
+    "Open a pull request with your Jira key in the branch name and the title.",
+    "After the merge, check the new version and its scan status in Snowflake.",
+    "Ask the owner of the skills schema to grant <code>READ</code> to your team's role, then share the link with your users."
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "short": "Write",
+   "title": "Write the skill",
+   "plain": "A skill is a small folder of text files in a git repo. For Finance it is <code>skills/finance/</code> in <code>dpe-cortex-skills</code>.",
+   "statements": [
+    {
+     "tag": "VERIFIED",
+     "text": "A skill folder holds <code>SKILL.md</code> (name and description), <code>publish.yml</code> and a <code>references/</code> folder. Folders sit flat under <code>skills/</code>, one per skill.",
+     "source": "repo README and publish script",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "The folder name is kebab-case, and the Snowflake name is the same in capitals with underscores, so <code>finance</code> becomes <code>OPS.GOVERNED_SKILLS.FINANCE</code>.",
+     "source": "publish script, name rule",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "<code>publish.yml</code> has three keys: <code>fqn</code>, <code>description</code> and <code>discoverable</code>. Description and discoverable apply only when the skill is first created.",
+     "source": "repo README",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "The publisher checks locally for 50 files, 2 MiB each and 10 MiB in total, and rejects symlinks, credentials and hidden files. Snowflake's own scan allows 100 files.",
+     "source": "repo README, Snowflake docs",
+     "url": "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-skill-plugin-sharing",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "Branches and pull request titles start with a Jira key, for example <code>DATA-12345/finance-skill</code>.",
+     "source": "repo README and AGENTS.md",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "Before a pull request, run the README's local checks: a virtual environment, <code>python -m unittest discover -s tests -v</code>, <code>python scripts/publish_skills.py --validate</code> and <code>git diff --check</code>. They use a mocked Snowflake and publish nothing.",
+     "source": "repo README, Local verification",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "To try a skill in CoCo before it publishes, register the folder as a local skill, or share it privately from your own personal schema.",
+     "source": "Snowflake docs, Skills in Cortex Code",
+     "url": "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/skills",
+     "checked_on": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "short": "Review",
+   "title": "Someone reviews it",
+   "plain": "You open a pull request. Checks run, and nothing is created in Snowflake yet.",
+   "statements": [
+    {
+     "tag": "VERIFIED",
+     "text": "On a pull request the repo runs unit tests and a validation step on a GitHub-hosted runner that has no Snowflake access.",
+     "source": "publish-skills.yml",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "The repo has one long-lived branch, <code>main</code>. It is not protected and has no ruleset, so GitHub does not require a review. Reviewers are whoever your team names, and merging publishes.",
+     "source": "GitHub branches API and rulesets",
+     "url": null,
+     "checked_on": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "short": "Publish",
+   "title": "It is published automatically",
+   "plain": "Merging to main starts a workflow that publishes the skill to Snowflake. You do not run anything by hand.",
+   "statements": [
+    {
+     "tag": "VERIFIED",
+     "text": "The workflow publishes only the skills whose folder changed. It runs on a self-hosted runner as a service user with key-pair login, using role <code>DPE_DEPLOY_ROLE</code>.",
+     "source": "publish-skills.yml",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "For each skill it adds a live version, replaces the files, and commits with a description. If anything fails it aborts and keeps the last committed version.",
+     "source": "repo README and publish script",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "A new folder creates the Snowflake skill on its first publish.",
+     "source": "repo README",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "There is no test publish. The target is fixed to <code>OPS.GOVERNED_SKILLS</code> in the script, so merging to main is the first real publish.",
+     "source": "publish script",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "Roll back by reverting through a reviewed pull request, never by rerunning an old commit. Deleting or renaming a folder fails the deploy; a rename is a new skill and needs new grants.",
+     "source": "repo README",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "The admin repo, <code>dpe-snowflake-admin</code>, owns the schema and the publisher's privileges.",
+     "source": "repo AGENTS.md",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "short": "Store",
+   "title": "Snowflake stores and scans it",
+   "plain": "The skill becomes an object in Snowflake with a numbered version history.",
+   "statements": [
+    {
+     "tag": "VERIFIED",
+     "text": "It is stored as a Cortex Extension in <code>OPS.GOVERNED_SKILLS</code>. Every publish becomes a numbered version (<code>VERSION$n</code>).",
+     "source": "SHOW CORTEX EXTENSIONS, SHOW VERSIONS",
+     "url": null,
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "A security scan runs on each version and takes about 30 to 60 seconds. Other users can install it only after the scan passes.",
+     "source": "SHOW VERSIONS, Snowflake docs",
+     "url": "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-skill-plugin-sharing",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "Snowflake's own git-commit column is empty for skills, so the link back to git is the GitHub deployment record.",
+     "source": "SHOW VERSIONS",
+     "url": null,
+     "checked_on": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "short": "Access",
+   "title": "Users are given access",
+   "plain": "Publishing does not make the skill visible to users. A separate grant does.",
+   "statements": [
+    {
+     "tag": "VERIFIED",
+     "text": "The publisher never grants access, even on the first publish.",
+     "source": "repo README",
+     "url": "https://github.com/Sonos-Inc/dpe-cortex-skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "Access is a <code>READ</code> grant on the skill to a role. The admin repo cannot grant on skills yet: its grant files cover databases, schemas, tables, views and warehouses only. The owning role grants directly, as it did for the Finance skill to <code>SNOWFLAKE_FINANCE</code>.",
+     "source": "admin repo grant guide, SHOW GRANTS",
+     "url": null,
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "<code>READ</code> on a skill gives no access to data. Data access is still decided by the user's own grants.",
+     "source": "Snowflake docs",
+     "url": "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-skill-plugin-sharing",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "A role also needs <code>USAGE</code> on the skills schema. <code>SNOWFLAKE_SONOS_USERS</code> has it, and <code>SNOWFLAKE_FINANCE</code> is granted that role.",
+     "source": "SHOW GRANTS",
+     "url": null,
+     "checked_on": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "short": "Use",
+   "title": "Users run it in CoCo",
+   "plain": "A user asks a question in CoCo, and CoCo uses the skill when the question matches its description.",
+   "statements": [
+    {
+     "tag": "VERIFIED",
+     "text": "A discoverable skill that the user can read shows up on the Skills and plugins page. CoCo uses it when the question matches its description, or the user picks it with <code>/</code>.",
+     "source": "Snowflake docs, Skills in Cortex Code",
+     "url": "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/skills",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "In Snowsight, a user installs a shared skill by pasting its link into the CoCo chat pane. The link looks like <code>snow://skill_catalog/DB.SCHEMA.NAME</code>. After that the skill works immediately in that session.",
+     "source": "Snowflake docs, CoCo in Snowsight",
+     "url": "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-snowsight/skills-and-plugins",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "CoCo can also recommend a skill: it searches the catalog for a match to the request and installs it only if the user accepts.",
+     "source": "Snowflake docs, sharing page",
+     "url": "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-skill-plugin-sharing",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "In the command-line and desktop apps, a user finds a skill with <code>/find-skill-and-plugin</code> or pastes the link, invokes it by name, and updates it with <code>cortex skill update &lt;link&gt;</code>.",
+     "source": "Snowflake docs, sharing page",
+     "url": "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-skill-plugin-sharing",
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "VERIFIED",
+     "text": "CoCo's queries run under the user's own role, and a skill is only text files that carry no role. In 3 days Snowflake recorded Cortex Code queries under <code>SNOWFLAKE_FINANCE</code>, <code>SNOWFLAKE_GTM</code> and <code>SNOWFLAKE_SONOS_USERS</code>.",
+     "source": "Snowflake query history, repo layout",
+     "url": null,
+     "checked_on": "2026-12-02"
+    },
+    {
+     "tag": "ASSUMED",
+     "text": "The client looks the skill up again each time it is used, so a newly published version reaches users without a reinstall. Repeated lookups on consecutive days point that way, but the docs do not say so.",
+     "settle": "Install a skill in one Snowsight chat, publish a change, then open a new chat."
+    }
+   ]
+  }
+ ]
+}

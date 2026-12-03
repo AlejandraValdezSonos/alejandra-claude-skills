@@ -1,0 +1,174 @@
+<title>Replace With A Short Name</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;550;600;650;700&display=swap">
+<style>
+/* Layout: dark hero, sticky chips, panels (path, tiles, meters, table, tags, source), closing block. Copy, replace text, delete what you do not need. */
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --fg:#162033; --muted:#55607a; --line:#dbe1ee;
+  --accent:#2f55d4; --accent-soft:#e7edfc; --hero:#14204a; --hero-fg:#f2f5ff; --hero-muted:#b4c0e6;
+  --good:#1b7a4b; --good-soft:#dcf1e6; --bad:#b3342b; --bad-soft:#fbe5e2; --warn:#9a5800; --warn-soft:#fcefd6;
+  --code-bg:#14204a; --code-fg:#e6ebfb;
+  --font:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1220; --surface:#161e33; --fg:#e9eef9; --muted:#a3afc8; --line:#28345a;
+    --accent:#8fa8ff; --accent-soft:#1d2a55; --hero:#1b2a66; --hero-fg:#f2f5ff; --hero-muted:#b9c5ee;
+    --good:#6fd3a0; --good-soft:#143826; --bad:#ff9f96; --bad-soft:#43201d; --warn:#f0b45c; --warn-soft:#392a12;
+    --code-bg:#0a0f1d; --code-fg:#dfe6fb; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1220; --surface:#161e33; --fg:#e9eef9; --muted:#a3afc8; --line:#28345a;
+  --accent:#8fa8ff; --accent-soft:#1d2a55; --hero:#1b2a66; --hero-fg:#f2f5ff; --hero-muted:#b9c5ee;
+  --good:#6fd3a0; --good-soft:#143826; --bad:#ff9f96; --bad-soft:#43201d; --warn:#f0b45c; --warn-soft:#392a12;
+  --code-bg:#0a0f1d; --code-fg:#dfe6fb; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.55;padding-inline:16px;padding-block:20px 72px}
+main{max-width:920px;margin-inline:auto;display:flex;flex-direction:column;gap:24px}
+h1{font-weight:700;font-size:52px;line-height:1.05;margin:0 0 14px;letter-spacing:-.025em;text-wrap:balance}
+h2{font-weight:650;font-size:28px;line-height:1.15;margin:0 0 12px;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px;font-weight:600}
+p{margin:0 0 12px;max-width:66ch}
+code{background:var(--accent-soft);padding:1px 6px;border-radius:5px;font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.eyebrow{font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:600;margin-bottom:8px}
+.muted{color:var(--muted)}
+
+/* 1. hero */
+.hero{background:var(--hero);color:var(--hero-fg);border-radius:18px;padding:40px 36px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero p{color:var(--hero-muted);font-size:19px}
+.hero .eyebrow{color:var(--hero-muted)}
+.scope{display:inline-block;margin-top:4px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-size:14px;font-weight:600}
+.mock{background:var(--surface);color:var(--fg);border-radius:14px;padding:16px;min-width:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bubble{border-radius:14px;padding:10px 14px;font-size:15px;max-width:92%;margin-bottom:10px}
+.bubble.you{background:var(--accent);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bubble.bot{background:var(--accent-soft);border-bottom-left-radius:4px}
+.cap{font-size:12px;color:var(--muted);margin:2px 0 0}
+
+/* 2. sticky chips */
+.chips{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;overflow-x:auto;padding:8px 2px;background:var(--bg)}
+.chips a{white-space:nowrap;text-decoration:none;color:var(--fg);font-size:14px;font-weight:550;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface)}
+.chips a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 3. panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px;min-width:0;scroll-margin-top:56px}
+.panel>p{color:var(--muted)}
+.row{display:grid;gap:14px;margin-top:18px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{background:var(--bg);border-radius:12px;padding:16px;min-width:0}
+.tile p{font-size:15px;color:var(--muted);margin:0}
+.big2{font-weight:700;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.pill{display:inline-block;font-size:12px;font-weight:650;padding:2px 9px;border-radius:99px;margin-bottom:8px}
+.pill.good{background:var(--good-soft);color:var(--good)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.info{background:var(--accent-soft);color:var(--accent)}
+
+/* numbered path */
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px}
+.path>div{position:relative;padding:0 14px 0 0;min-width:0}
+.path>div::before{content:"";position:absolute;top:15px;left:38px;right:8px;border-top:2px dashed var(--line)}
+.path>div:last-child::before{display:none}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;position:relative;margin-bottom:10px}
+.path p{font-size:15px;color:var(--muted);margin:0}
+
+/* before / after meters */
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.big{font-weight:700;font-size:56px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big.before{color:var(--muted)}.big.after{color:var(--good)}
+.meter{height:12px;border-radius:99px;background:var(--accent-soft);margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--accent)}.meter i.before{background:var(--muted)}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px}
+
+/* callouts, tables, tags, source */
+.callout{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--warn-soft);font-size:15.5px;max-width:66ch}
+.callout.blue{background:var(--accent-soft)}.callout.green{background:var(--good-soft)}.callout p{margin-bottom:6px}.callout p:last-child{margin-bottom:0}
+.tblwrap{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600}
+tr.same td{background:var(--good-soft)}tr.neutral td{background:var(--warn-soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.tag.v{background:var(--good-soft);color:var(--good)}.tag.a{background:var(--warn-soft);color:var(--warn)}.tag.u{background:var(--bad-soft);color:var(--bad)}
+details.src{margin:12px 0 0}
+details.src summary{font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;padding:2px 0}
+details.src summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.query-box{background:var(--code-bg);color:var(--code-fg);padding:16px;border-radius:10px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.5;white-space:pre}
+
+/* 4. closing block */
+.next{background:var(--accent-soft);border-radius:18px;padding:24px 30px}
+.next h3{font-weight:650;font-size:20px}.next ul{margin:8px 0 0;padding-left:22px}
+
+@media (max-width:760px){
+  h1{font-size:38px}h2{font-size:24px}
+  .hero{grid-template-columns:minmax(0,1fr);padding:28px 20px}
+  .panel{padding:22px 16px}
+  .c2,.c3,.c4,.score{grid-template-columns:minmax(0,1fr)}
+  .path{grid-template-columns:minmax(0,1fr);gap:16px}.path>div::before{display:none}
+  .big{font-size:46px}
+}
+</style>
+<main>
+  <!-- 1. HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Team or topic</div>
+      <h1>Short Product Name</h1>
+      <p>One sentence that says what this page helps you do.</p>
+      <span class="scope">Covers X. As of YYYY-MM-DD.</span>
+    </div>
+    <div class="mock" role="img" aria-label="Describe the example">
+      <div class="bubble you">A real question or input</div>
+      <div class="bubble bot">The real answer or result, with a number.</div>
+      <p class="cap">Illustration of a real example.</p>
+    </div>
+  </header>
+
+  <!-- 2. CHIPS -->
+  <nav class="chips" aria-label="Sections"><a href="#one">Section one</a><a href="#two">Section two</a><a href="#open">Still open</a></nav>
+
+  <!-- 3. PANELS -->
+  <section class="panel" id="one">
+    <div class="eyebrow">Section one</div>
+    <h2>A heading that states the answer</h2>
+    <p>One short paragraph. Then show it.</p>
+    <div class="path">
+      <div><div class="dot">1</div><h3>Step one</h3><p>One short line.</p></div>
+      <div><div class="dot">2</div><h3>Step two</h3><p>One short line.</p></div>
+      <div><div class="dot">3</div><h3>Step three</h3><p>One short line.</p></div>
+      <div><div class="dot">4</div><h3>Step four</h3><p>One short line.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="two">
+    <div class="eyebrow">Section two</div>
+    <h2>Another answer-style heading</h2>
+    <div class="row c3">
+      <div class="tile"><span class="pill good">In place</span><h3>Tile title</h3><p>One short line.</p></div>
+      <div class="tile"><span class="pill warn">Soon</span><h3>Tile title</h3><p>One short line.</p></div>
+      <div class="tile"><span class="pill info">In review</span><h3>Tile title</h3><p>One short line.</p></div>
+    </div>
+    <div class="score" role="img" aria-label="Before 43, after 93">
+      <div class="tile"><p>Before</p><div class="big before">0.43</div><div class="meter"><i class="before" style="width:43%"></i></div></div>
+      <div class="tile"><p>After</p><div class="big after">0.93</div><div class="meter"><i style="width:93%"></i></div></div>
+    </div>
+    <div class="tblwrap"><table>
+      <tr><th>Check</th><th>Before</th><th>Now</th></tr>
+      <tr class="same"><td>Matches</td><td>1,000</td><td>1,000</td></tr>
+      <tr class="neutral"><td>Differs slightly</td><td>2.00</td><td>2.13</td></tr>
+    </table></div>
+    <p style="margin-top:14px"><span class="tag v">VERIFIED</span> A statement that was checked. <span class="tag a">ASSUMED</span> One that was not, with the check named. <span class="tag u">UNKNOWN</span> One nobody could answer, with who can.</p>
+    <div class="callout green"><p><b>One key point</b> in a colored callout.</p></div>
+    <details class="src"><summary>Source</summary><p class="note">Where each statement was checked: query, file, link.</p></details>
+  </section>
+
+  <section class="panel" id="open">
+    <div class="eyebrow">Still open</div>
+    <h2>Everything not settled yet, in one table</h2>
+    <div class="tblwrap"><table>
+      <tr><th>Tag</th><th>What is open</th><th>To settle</th></tr>
+      <tr><td><span class="tag u">UNKNOWN</span></td><td>Question</td><td>Who or what settles it</td></tr>
+    </table></div>
+  </section>
+
+  <!-- 4. CLOSING BLOCK -->
+  <section class="next"><h3>Coming next</h3><ul><li>Next item.</li><li>Next item.</li></ul></section>
+</main>
